@@ -1,0 +1,9 @@
+{
+  "name": "morfosys-odoo",
+  "description": "Convenciones de desarrollo Odoo para Morfosys: naming de módulos, manifest estándar, versiones OCA, licencias.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Morfosys",
+    "email": "luisgcruz@gmail.com"
+  }
+}
