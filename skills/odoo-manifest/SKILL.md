@@ -27,6 +27,21 @@ mf_<nombre_descriptivo_en_snake_case>
 - `sale_discount_mf`
 - `MFSaleDiscount`
 
+### Alcance del prefijo `mf_` (IMPORTANTE)
+
+El prefijo `mf_` aplica **únicamente al nombre del módulo** (carpeta y clave técnica del `__manifest__.py`). **NUNCA** se usa en modelos ni en campos.
+
+| Elemento | Convención | Ejemplo |
+|---|---|---|
+| **Módulo** | `mf_<snake_case>` | `mf_haccp_records` |
+| **Modelo nuevo** | notación de puntos de Odoo, sin `mf` | `haccp.record` |
+| **Modelo extendido** (`_inherit`) | el nombre NO cambia | `quality.check` |
+| **Campo** | snake_case estándar, sin `mf_` | `critical_limit_max` |
+| **Campo en modelo estándar extendido** | prefijo **funcional** corto (no el de empresa) para evitar colisiones | `haccp_is_ccp`, `haccp_instrument_id` |
+| **Métodos / variables** | naming estándar Odoo/Python | `_compute_is_deviation` |
+
+Regla: `mf_` identifica al **módulo**; los campos y modelos se nombran por su **función**, no por la empresa. Al añadir campos a un modelo estándar de Odoo, un prefijo funcional (p. ej. `haccp_`) es recomendable para no chocar con campos actuales o futuros del core.
+
 ---
 
 ## 2. Estructura del `__manifest__.py`
